@@ -1,6 +1,27 @@
 'use strict';
 
-/* ===== Reveal on scroll ===== */
+/* ===== Mobile menu ===== */
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+  }
+  btn.addEventListener('click', function () {
+    setOpen(!nav.classList.contains('open'));
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+})();
+
+/* ===== Reveal on scroll (gentle; above-the-fold is never hidden) ===== */
 (function () {
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {
@@ -14,41 +35,48 @@
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  items.forEach(function (el) { io.observe(el); });
-})();
-
-/* ===== NFC tap simulation ===== */
-(function () {
-  var chip = document.getElementById('nfcChip');
-  var pop = document.getElementById('phonePop');
-  if (!chip || !pop) return;
-  var timer = null;
-  chip.addEventListener('click', function () {
-    var showing = pop.classList.toggle('show');
-    pop.setAttribute('aria-hidden', showing ? 'false' : 'true');
-    chip.childNodes[1].textContent = showing ? ' اتفتحت! دوس تاني تقفل' : ' المسني.. دي لمسة NFC';
-    if (navigator.vibrate) navigator.vibrate(35);
-    clearTimeout(timer);
-    if (showing) {
-      timer = setTimeout(function () {
-        pop.classList.remove('show');
-        pop.setAttribute('aria-hidden', 'true');
-        chip.childNodes[1].textContent = ' المسني.. دي لمسة NFC';
-      }, 7000);
-    }
+  }, { threshold: 0.05, rootMargin: '0px 0px 90px 0px' });
+  items.forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+    else io.observe(el);
   });
 })();
 
-/* ===== Gallery filter + lightbox ===== */
+/* ===== NFC tap simulation: one label element, one state text ===== */
+(function () {
+  var chip = document.getElementById('nfcChip');
+  var label = document.getElementById('nfcLabel');
+  var pop = document.getElementById('phonePop');
+  if (!chip || !label || !pop) return;
+  var LABEL_OFF = 'المسني.. دي لمسة NFC';
+  var LABEL_ON = 'اتفتحت! دوس تاني تقفل';
+  var timer = null;
+  function setShowing(showing) {
+    pop.classList.toggle('show', showing);
+    pop.setAttribute('aria-hidden', showing ? 'false' : 'true');
+    chip.setAttribute('aria-expanded', showing ? 'true' : 'false');
+    label.textContent = showing ? LABEL_ON : LABEL_OFF;
+  }
+  chip.setAttribute('aria-expanded', 'false');
+  chip.addEventListener('click', function () {
+    var showing = !pop.classList.contains('show');
+    setShowing(showing);
+    if (navigator.vibrate) navigator.vibrate(35);
+    clearTimeout(timer);
+    if (showing) timer = setTimeout(function () { setShowing(false); }, 7000);
+  });
+})();
+
+/* ===== Gallery filter + lightbox with prev/next ===== */
 (function () {
   var filters = document.querySelectorAll('.filter');
-  var items = document.querySelectorAll('.g-item');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       filters.forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       var cat = btn.getAttribute('data-filter');
+      document.getElementById('galleryGrid').classList.toggle('filtered', cat !== 'all');
       items.forEach(function (item) {
         var show = cat === 'all' || item.getAttribute('data-cat') === cat;
         item.classList.toggle('hide', !show);
@@ -60,36 +88,77 @@
   var box = document.getElementById('lightbox');
   var img = document.getElementById('lbImg');
   var cap = document.getElementById('lbCap');
+  var count = document.getElementById('lbCount');
   var close = document.getElementById('lbClose');
+  var prev = document.getElementById('lbPrev');
+  var next = document.getElementById('lbNext');
   if (!box || !img || !cap || !close) return;
+  var current = null;
 
-  function open(item) {
+  function visibleItems() {
+    return items.filter(function (i) { return !i.classList.contains('hide'); });
+  }
+  function show(item) {
     var pic = item.querySelector('img');
     var text = item.querySelector('figcaption');
+    var list = visibleItems();
+    current = item;
     img.src = pic.src;
     img.alt = pic.alt;
     cap.textContent = text ? text.textContent : '';
+    if (count) count.textContent = (list.indexOf(item) + 1) + ' / ' + list.length;
+  }
+  function open(item) {
+    show(item);
     box.classList.add('show');
     box.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    close.focus();
   }
   function shut() {
     box.classList.remove('show');
     box.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    current = null;
+  }
+  function step(dir) {
+    if (!current) return;
+    var list = visibleItems();
+    var idx = list.indexOf(current);
+    show(list[(idx + dir + list.length) % list.length]);
   }
   items.forEach(function (item) {
+    item.setAttribute('tabindex', '0');
     item.addEventListener('click', function () { open(item); });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
+    });
   });
   close.addEventListener('click', shut);
+  if (prev) prev.addEventListener('click', function () { step(-1); });
+  if (next) next.addEventListener('click', function () { step(1); });
   box.addEventListener('click', function (e) { if (e.target === box) shut(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('show')) return;
+    if (e.key === 'Escape') shut();
+    if (e.key === 'ArrowLeft') step(1);
+    if (e.key === 'ArrowRight') step(-1);
+  });
+  var touchX = null;
+  box.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, { passive: true });
 })();
 
 /* ===== FAQ accordion ===== */
 (function () {
   var heads = document.querySelectorAll('.acc-head');
   heads.forEach(function (head) {
+    head.setAttribute('aria-expanded', 'false');
     head.addEventListener('click', function () {
       var item = head.parentElement;
       var body = item.querySelector('.acc-body');
@@ -97,10 +166,12 @@
       document.querySelectorAll('.acc-item.open').forEach(function (other) {
         other.classList.remove('open');
         other.querySelector('.acc-body').style.maxHeight = '0px';
+        other.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
       });
       if (!wasOpen) {
         item.classList.add('open');
         body.style.maxHeight = body.scrollHeight + 'px';
+        head.setAttribute('aria-expanded', 'true');
       }
     });
   });
@@ -116,7 +187,7 @@
     var x = (e.clientX - r.left) / r.width - 0.5;
     var y = (e.clientY - r.top) / r.height - 0.5;
     img.style.animation = 'none';
-    img.style.transform = 'rotate(' + (-2.5 + x * 5) + 'deg) translate(' + (x * 14) + 'px,' + (y * 12) + 'px)';
+    img.style.transform = 'rotate(' + (-2.5 + x * 5) + 'deg) translate(' + (x * 12) + 'px,' + (y * 10) + 'px)';
   });
   visual.addEventListener('pointerleave', function () {
     img.style.animation = '';
