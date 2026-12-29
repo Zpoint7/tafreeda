@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفريدة TAFREEDA — كل مكان له تفريدته</title>
+<meta name="description" content="استاند أكريليك QR/NFC مصمم بهوية محلك، مع صفحة روابط مبرمجة مخصوص برابط باسم المحل: دفع فودافون كاش وإنستاباي، منيو أو حجز، سوشيال ميديا وتقييم جوجل، بمسحة واحدة.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======= Header ======= -->
+<header class="header" id="top">
+  <a class="brand" href="#top" aria-label="تفريدة">
+    <img src="assets/logo-dark.png" alt="شعار تفريدة TAFREEDA">
+  </a>
+  <nav class="nav">
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#collects">بيجمع إيه</a>
+    <a href="#gallery">نماذج</a>
+    <a href="#pricing">المقاسات والأسعار</a>
+    <a href="#faq">أسئلة شائعة</a>
+  </nav>
+  <a class="btn btn-orange btn-small" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%20%D8%A8%D9%87%D9%88%D9%8A%D8%A9%20%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">تواصل معنا <span class="arrow">←</span></a>
+</header>
+
+<!-- ======= Hero ======= -->
+<section class="hero">
+  <div class="blob blob-purple blob-tl"></div>
+  <div class="blob blob-lime blob-ml"></div>
+  <div class="blob blob-orange blob-tr"></div>
+  <span class="spark spark-1"></span><span class="spark spark-2"></span><span class="spark spark-3"></span>
+
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <img class="hero-logo" src="assets/logo-dark.png" alt="تفريدة TAFREEDA">
+      <h1>الزبون واقف قدامك..<br>ليه تخليه <span class="hl">يدوّر؟</span></h1>
+      <svg class="swoosh" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+      <p class="hero-sub">كام مرة قلت النهارده: «الرقم أهو.. استنى أملّيهولك»؟<br>
+      استاند أكريليك <b>QR + NFC</b> مصمم بهوية محلك إنت، وصفحة روابط مبرمجة مخصوص برابط باسم محلك. لمسة واحدة: يدفع، يشوف المنيو أو يحجز، يتابعك ويقيّمك.</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange btn-big" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%20%D8%AF%D9%87%20%D9%84%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">عايز ده لمحلي <span class="arrow">←</span></a>
+        <a class="btn btn-ghost btn-big" href="#gallery">شوف النماذج</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge badge-purple">QR</span>
+        <span class="badge-plus">+</span>
+        <span class="badge badge-orange">NFC</span>
+        <span class="badge-text">مسح بالكاميرا أو لمسة بالموبايل</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-ring"></div>
+      <img class="hero-img" src="assets/hero-stand.webp" alt="استاند تفريدة أكريليك QR وNFC على كاونتر كافيه">
+      <button class="nfc-chip" id="nfcChip" type="button" aria-label="جرّب محاكاة لمسة NFC">
+        <span class="nfc-waves"><i></i><i></i><i></i></span> المسني.. دي لمسة NFC
+      </button>
+      <div class="phone-pop" id="phonePop" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <img src="assets/logo-dark.png" alt="">
+        <p>صفحة محلك اتفتحت</p>
+        <span class="phone-btn pb-pay">ادفع فودافون كاش / إنستاباي</span>
+        <span class="phone-btn pb-menu">المنيو أو الحجز</span>
+        <span class="phone-btn pb-social">تابعنا على السوشيال</span>
+        <span class="phone-btn pb-rate">قيّمنا على جوجل ★</span>
+        <small>دي محاكاة، على الاستاند الحقيقي بتقرّب موبايلك بس</small>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,70 C240,120 480,10 760,45 C1040,80 1240,110 1440,55 L1440,120 L0,120 Z" fill="#1E1E2E"/>
+    <path d="M1040,95 C1180,60 1330,40 1440,55 L1440,120 L1120,120 C1080,112 1055,104 1040,95 Z" fill="#FF7A3D"/>
+  </svg>
+</section>
+
+<!-- ======= Marquee ======= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>كل مكان له تفريدته ✦</span><span>هوية تميّزك — من أول فكرة لحد آخر تفصيلة ✦</span><span>Design. Personalize. Connect. ✦</span><span>اطلب تصميمك الآن — تصميمات مخصصة بجودة عالية ✦</span>
+    <span>كل مكان له تفريدته ✦</span><span>هوية تميّزك — من أول فكرة لحد آخر تفصيلة ✦</span><span>Design. Personalize. Connect. ✦</span><span>اطلب تصميمك الآن — تصميمات مخصصة بجودة عالية ✦</span>
+  </div>
+</div>
+
+<!-- ======= Problem before/after ======= -->
+<section class="section problem">
+  <div class="blob blob-lime blob-side"></div>
+  <div class="wrap">
+    <h2 class="sec-title reveal">ورق ملزوق على الكاونتر؟<br>محلك يستاهل <span class="hl">أحسن</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+
+    <div class="ba-grid">
+      <article class="ba-card ba-before reveal">
+        <span class="ba-tag tag-before">قبل</span>
+        <h3>«الرقم كام؟»</h3>
+        <ul>
+          <li>تملي رقم فودافون كاش كل مرة، والزبون يغلط ويرجع يسأل</li>
+          <li>ورقة QR ملزوقة بتبهت وبتوديه لحاجة واحدة بس</li>
+          <li>المنيو في تعليقات، والحجز في مكالمات، والتقييم بيضيع وهو خارج</li>
+          <li>شكل الكاونتر مش شبه هوية محلك</li>
+        </ul>
+      </article>
+
+      <div class="ba-arrow reveal" aria-hidden="true">←</div>
+
+      <article class="ba-card ba-after reveal">
+        <span class="ba-tag tag-after">بعد تفريدة</span>
+        <h3>«مسحة واحدة»</h3>
+        <ul>
+          <li>يدفع فودافون كاش أو إنستاباي من غير ما يملي رقم</li>
+          <li>المنيو أو الحجز والسوشيال وتقييم جوجل من مكان واحد</li>
+          <li>صفحة مبرمجة مخصوص برابط باسم محلك وبهويته</li>
+          <li>استاند أكريليك شكله جزء من ديكورك، مش ورقة ملزوقة</li>
+        </ul>
+        <img src="assets/stand-purple.webp" alt="استاند تفريدة بنفسجي على الكاونتر">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= How it works ======= -->
+<section class="section how" id="how">
+  <div class="wrap">
+    <h2 class="sec-title reveal">من الفكرة للكاونتر<br>في <span class="hl">أسبوع</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-num num-purple">1</span>
+        <h3>ابعت اللوجو</h3>
+        <p>ابعتلنا شعار محلك وروابطك على واتساب، وقلنا نشاطك إيه. إحنا ندرس هويتك وألوانك وتصميماتك.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-num num-orange">2</span>
+        <h3>اعتمد التصميم</h3>
+        <p>نجهز تصميم الاستاند وصفحة الروابط بهويتك، ولك تعديلان قبل الطباعة لحد ما يطلع على ذوقك.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-num num-lime">3</span>
+        <h3>استلم وخلّي عميلك يلمس</h3>
+        <p>الاستاند يوصلك مطبوع وجاهز، والصفحة شغالة برابط باسم محلك. حطه على الكاونتر وخلاص.</p>
+      </article>
+    </div>
+
+    <figure class="wide-photo reveal">
+      <img src="assets/real-stands.webp" alt="استاندان حقيقيان من تنفيذ تفريدة بهويتين مختلفتين" loading="lazy">
+      <figcaption>استاندات حقيقية من تنفيذنا، كل واحد بهوية صاحبه. كل مكان له تفريدته فعلًا.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======= What it collects ======= -->
+<section class="section collects" id="collects">
+  <div class="blob blob-purple blob-side2"></div>
+  <div class="wrap">
+    <h2 class="sec-title reveal">مسحة واحدة تجمع<br><span class="hl">كل حاجة</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+    <p class="sec-sub reveal">الصفحة بتتبرمج مخصوص لمحلك، والأزرار بتتظبط على نشاطك: مطعم غير عيادة غير محل.</p>
+
+    <div class="cards">
+      <article class="card card-purple reveal">
+        <span class="card-icon">💳</span>
+        <h3>الدفع من غير إملاء</h3>
+        <p>فودافون كاش وإنستاباي بضغطة، بدل ما تملي الرقم كل مرة ويتغلط فيه.</p>
+      </article>
+      <article class="card card-orange reveal">
+        <span class="card-icon">📋</span>
+        <h3>منيو أو حجز</h3>
+        <p>مطعم؟ المنيو والطلب. عيادة أو صالون؟ الحجز. كل نشاط وله زراره.</p>
+      </article>
+      <article class="card card-lime reveal">
+        <span class="card-icon">📱</span>
+        <h3>كل السوشيال</h3>
+        <p>فيسبوك وإنستجرام وتيك توك وواتساب، الزبون يوصلك ويتابعك من مكان واحد.</p>
+      </article>
+      <article class="card card-navy reveal">
+        <span class="card-icon">⭐</span>
+        <h3>تقييم جوجل</h3>
+        <p>الزبون المبسوط يقيّمك وهو واقف، قبل ما يخرج وينسى.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Gallery ======= -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <h2 class="sec-title reveal">كل نشاط..<br>له <span class="hl">تفريدته</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+    <p class="sec-sub reveal">نماذج تصميم أولية بهويات مختلفة، والتصميم الحقيقي لمحلك بيجهز مخصوص بعد الاتفاق.</p>
+
+    <div class="filters reveal" role="tablist" aria-label="فلترة النماذج حسب النشاط">
+      <button class="filter active" data-filter="all" type="button">الكل</button>
+      <button class="filter" data-filter="restaurant" type="button">مطاعم</button>
+      <button class="filter" data-filter="clinic" type="button">عيادات</button>
+      <button class="filter" data-filter="cafe" type="button">كافيهات</button>
+      <button class="filter" data-filter="gym" type="button">جيم</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <figure class="g-item reveal" data-cat="restaurant"><img src="assets/sample-restaurant.webp" alt="نموذج أولي لاستاند مطعم" loading="lazy"><figcaption>مطعم — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="clinic"><img src="assets/sample-clinic.webp" alt="نموذج أولي لاستاند عيادات" loading="lazy"><figcaption>عيادات — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="cafe"><img src="assets/sample-cafe.webp" alt="نموذج أولي لاستاند كافيه" loading="lazy"><figcaption>كافيه — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="gym"><img src="assets/sample-gym.webp" alt="نموذج أولي لاستاند جيم" loading="lazy"><figcaption>جيم — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="restaurant"><img src="assets/sample-restaurant-2.webp" alt="نموذج أولي لاستاند مطعم شرقي" loading="lazy"><figcaption>مطعم — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="clinic"><img src="assets/sample-dental.webp" alt="نموذج أولي لاستاند عيادة أسنان" loading="lazy"><figcaption>عيادة أسنان — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="cafe"><img src="assets/sample-cafe-2.webp" alt="نموذج أولي لاستاند كافيه للشغل والمذاكرة" loading="lazy"><figcaption>كافيه — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="gym"><img src="assets/sample-gym-2.webp" alt="نموذج أولي لاستاند صالة رياضية" loading="lazy"><figcaption>جيم — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="cafe"><img src="assets/sample-dessert.webp" alt="نموذج أولي لاستاند حلويات ووافل" loading="lazy"><figcaption>حلويات — تصميم أولي</figcaption></figure>
+      <figure class="g-item reveal" data-cat="restaurant"><img src="assets/sample-food.webp" alt="نموذج أولي لاستاند مطعم وكافيه" loading="lazy"><figcaption>مطعم وكافيه — تصميم أولي</figcaption></figure>
+    </div>
+    <p class="gallery-note reveal">دوس على أي نموذج عشان تشوفه مكبر.</p>
+  </div>
+</section>
+
+<!-- ======= Pricing ======= -->
+<section class="section pricing" id="pricing">
+  <div class="blob blob-orange blob-side"></div>
+  <div class="wrap">
+    <h2 class="sec-title reveal">المقاسات <span class="hl">والأسعار</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+    <p class="sec-sub reveal">عرض السنة الجديدة لحد آخر يناير 2027، والسعر شامل التصميم والطباعة وصفحة الروابط.</p>
+
+    <div class="price-grid">
+      <article class="price-card reveal">
+        <div class="stand-shape shape-small" aria-hidden="true"><span>QR<br>+ NFC</span></div>
+        <h3>الصغير</h3>
+        <p class="size">15 × 22 سم</p>
+        <p class="price"><b>850</b> جنيه <s>1100</s></p>
+        <ul>
+          <li>تصميم مخصوص بهوية محلك</li>
+          <li>طباعة أكريليك + QR وNFC</li>
+          <li>صفحة روابط برابط باسم محلك</li>
+          <li>تعديلان على التصميم قبل الطباعة</li>
+        </ul>
+        <a class="btn btn-orange" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%2015%C3%9722%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20850%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" rel="noopener">اطلب الصغير <span class="arrow">←</span></a>
+      </article>
+
+      <article class="price-card price-featured reveal">
+        <span class="price-ribbon">الأوضح على الكاونتر</span>
+        <div class="stand-shape shape-large" aria-hidden="true"><span>QR<br>+ NFC</span></div>
+        <h3>الكبير</h3>
+        <p class="size">18 × 27 سم</p>
+        <p class="price"><b>1150</b> جنيه <s>1400</s></p>
+        <ul>
+          <li>تصميم مخصوص بهوية محلك</li>
+          <li>طباعة أكريليك + QR وNFC</li>
+          <li>صفحة روابط برابط باسم محلك</li>
+          <li>تعديلان على التصميم قبل الطباعة</li>
+        </ul>
+        <a class="btn btn-orange" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%2018%C3%9727%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%201150%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" rel="noopener">اطلب الكبير <span class="arrow">←</span></a>
+      </article>
+    </div>
+
+    <div class="terms reveal">
+      <span>💰 عربون 50% قبل التنفيذ والباقي عند الاستلام</span>
+      <span>🗓️ التسليم خلال أسبوع من اعتماد التصميم</span>
+      <span>📍 العاشر من رمضان، الشرقية</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Why Tafreeda ======= -->
+<section class="section why">
+  <div class="wrap why-grid">
+    <div class="why-text reveal">
+      <h2 class="sec-title sec-title-start">ليه <span class="hl">تفريدة</span>؟</h2>
+      <svg class="swoosh" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+      <ul class="why-list">
+        <li><b>مش قالب جاهز:</b> كل استاند بيتصمم من الصفر بهوية صاحبه، ألوانه وشعاره وأسلوبه.</li>
+        <li><b>مش ورقة من المطبعة:</b> أكريليك مطبوع بجودة عالية، شكله جزء من ديكور محلك.</li>
+        <li><b>صفحة باسمك:</b> رابط خاص بمحلك يجمع الدفع والمنيو أو الحجز والسوشيال والتقييم.</li>
+        <li><b>من أول فكرة لحد آخر تفصيلة:</b> تصميم وطباعة وصفحة وتسليم، من مكان واحد.</li>
+      </ul>
+      <a class="btn btn-orange btn-big" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D9%87%D8%A8%D8%B9%D8%AA%D9%84%D9%83%D9%85%20%D9%84%D9%88%D8%AC%D9%88%20%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">ابعتلنا لوجو محلك <span class="arrow">←</span></a>
+    </div>
+    <figure class="why-photo reveal">
+      <img src="assets/packaging.webp" alt="هوية تفريدة على التغليف والكروت" loading="lazy">
+      <figcaption>هوية تميّزك — من أول فكرة لحد آخر تفصيلة</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======= Dark identity band ======= -->
+<section class="dark-band">
+  <div class="blob blob-lime blob-dark1"></div>
+  <div class="blob blob-orange blob-dark2"></div>
+  <div class="wrap dark-inner reveal">
+    <img class="dark-logo" src="assets/logo-light.png" alt="تفريدة TAFREEDA">
+    <h2>هوية <span class="hl">تميّزك</span></h2>
+    <p>من أول فكرة لحد آخر تفصيلة</p>
+    <p class="dark-latin">Design. Personalize. Connect.</p>
+  </div>
+  <svg class="dark-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,60 C260,110 520,0 800,35 C1080,70 1260,100 1440,45 L1440,110 L0,110 Z" fill="#FFF7EC"/>
+    <path d="M0,85 C140,55 260,60 380,90 L380,110 L0,110 Z" fill="#D7FF5A"/>
+  </svg>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="section faq" id="faq">
+  <div class="wrap wrap-narrow">
+    <h2 class="sec-title reveal">أسئلة <span class="hl">شائعة</span></h2>
+    <svg class="swoosh swoosh-center" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 120 4, 300 2, 414 12 C 300 14, 130 18, 20 24 Z" fill="#FF7A3D"/></svg>
+
+    <div class="accordion reveal">
+      <div class="acc-item">
+        <button class="acc-head" type="button">السعر ده على إيه بالضبط؟<span class="acc-icon">+</span></button>
+        <div class="acc-body"><p>على تصميم مخصوص لمحلك + استاند أكريليك مطبوع QR وNFC + صفحة روابط مبرمجة برابط باسم محلك. مش ورقة من المطبعة، ومش قالب بيتباع لكل الناس.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">أنا عندي QR ورقي أصلًا، ليه أغير؟<span class="acc-icon">+</span></button>
+        <div class="acc-body"><p>الورقة بتودي الزبون لحاجة واحدة وبتبهت مع الوقت. تفريدة بتوديه لكل حاجة: دفع ومنيو أو حجز وسوشيال وتقييم، وشكلها جزء من ديكور محلك.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">الزباين هتستخدمه فعلًا؟<span class="acc-icon">+</span></button>
+        <div class="acc-body"><p>مش لازم كلهم. اللي عايز يدفع أو يشوف المنيو أو يقيّمك هيلاقي الطريق قدامه، باللمس أو بالكاميرا، من غير ما يسأل ويستنى.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">عندي صفحة فيسبوك، كفاية؟<span class="acc-icon">+</span></button>
+        <div class="acc-body"><p>خليها، إحنا بنوصّله ليها. بس فيسبوك لوحده مش هيديله رقم الكاش وهو واقف على الكاشير، ولا هيجمع له كل روابطك في مسحة واحدة.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">أبدأ إزاي وبياخد وقت قد إيه؟<span class="acc-icon">+</span></button>
+        <div class="acc-body"><p>ابعت اللوجو وروابطك على واتساب، نجهز التصميم ولك تعديلان قبل الطباعة. عربون 50% قبل التنفيذ، والتسليم خلال أسبوع من اعتماد التصميم، والباقي عند الاستلام.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Links / pay ======= -->
+<section class="section links" id="links">
+  <div class="wrap wrap-narrow">
+    <img class="links-logo reveal" src="assets/logo-dark.png" alt="تفريدة TAFREEDA">
+    <h2 class="sec-title reveal">كل روابط <span class="hl">تفريدة</span></h2>
+    <p class="sec-sub reveal">دي صفحتنا إحنا، بنفس الفكرة اللي هنعملها لمحلك: كل حاجة في مكان واحد.</p>
+
+    <div class="link-list reveal">
+      <a class="link-btn lb-whatsapp" href="https://wa.me/201032868412" target="_blank" rel="noopener"><span>واتساب الأعمال</span><b dir="ltr">01032868412</b></a>
+      <a class="link-btn lb-instagram" href="https://www.instagram.com/tafreeda.eg/" target="_blank" rel="noopener"><span>إنستجرام</span><b dir="ltr">@tafreeda.eg</b></a>
+      <a class="link-btn lb-facebook" href="https://www.facebook.com/tafreeda.eg/" target="_blank" rel="noopener"><span>فيسبوك</span><b dir="ltr">tafreeda.eg</b></a>
+      <a class="link-btn lb-tiktok" href="https://www.tiktok.com/@tafreeda.eg" target="_blank" rel="noopener"><span>تيك توك</span><b dir="ltr">@tafreeda.eg</b></a>
+      <a class="link-btn lb-vodafone" href="http://vf.eg/vfcash?id=mt&qrId=XpVX08" target="_blank" rel="noopener"><span>الدفع فودافون كاش</span><b>ادفع دلوقتي</b></a>
+      <a class="link-btn lb-instapay" href="https://ipn.eg/S/mina0253/instapay/2YpPCF" target="_blank" rel="noopener"><span>الدفع إنستاباي</span><b dir="ltr">mina0253@instapay</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Footer ======= -->
+<footer class="footer">
+  <svg class="footer-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,55 C240,105 500,5 780,40 C1060,75 1250,100 1440,50 L1440,110 L0,110 Z" fill="#1E1E2E"/>
+    <path d="M1080,88 C1210,55 1340,42 1440,50 L1440,110 L1160,110 C1125,102 1098,95 1080,88 Z" fill="#FF7A3D"/>
+    <path d="M0,92 C90,68 180,72 260,96 L260,110 L0,110 Z" fill="#5B2BE6"/>
+  </svg>
+  <div class="footer-inner">
+    <img class="footer-logo" src="assets/logo-light.png" alt="تفريدة TAFREEDA">
+    <p class="footer-slogan">كل مكان له تفريدته.</p>
+    <p class="footer-latin">Design. Personalize. Connect.</p>
+    <p class="footer-meta">تفريدة — العاشر من رمضان، الشرقية · واتساب <a href="https://wa.me/201032868412" target="_blank" rel="noopener" dir="ltr">01032868412</a></p>
+    <span class="spark spark-f1"></span><span class="spark spark-f2"></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201032868412?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%20QR%2FNFC%20%D9%84%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="كلمنا واتساب">
+  <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.6c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3c-1-1.5-1.5-3.3-1.5-5.1C6.9 10.6 11 6.5 16 6.5s9.1 4.1 9.1 9.1-4.1 9-9.1 9zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-2.5-1.2-4.1-2.9-4.6-3.4-.2-.2 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+  <span>كلمنا واتساب</span>
+</a>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="عرض مكبر للنموذج">
+  <button class="lb-close" id="lbClose" type="button" aria-label="إغلاق">✕</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
