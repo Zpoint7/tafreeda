@@ -331,3 +331,211 @@ a{text-decoration:none;color:inherit}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Review fixes 2026-12-30: identity balance & polish ===== */
+:root{--muted:#453b5e;--shadow:0 16px 40px rgba(30,30,46,.14)}
+body{background:var(--cream)}
+.swoosh{width:min(300px,64%);height:16px;margin-top:10px}
+.sec-sub,.step p,.ba-card li,.price-card li,.why-list li,.acc-body p{color:var(--muted)}
+.sec-sub{font-weight:500}
+.blob{opacity:.9}
+.blob-purple{background:radial-gradient(circle at 35% 35%,#6E3DF0,var(--purple) 72%)}
+.spark{width:11px;height:34px;animation-duration:3.4s}
+.spark-3{display:none}
+
+/* header balanced on wide + mobile menu */
+.header{padding:6px 22px}
+.header-inner{max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.brand{justify-self:start}.brand img{height:46px}
+.nav{margin:0;justify-self:center}
+.header-cta{justify-self:end}
+.menu-btn{display:none;background:#fff;border:2.5px solid var(--navy);border-radius:14px;width:48px;height:44px;cursor:pointer;padding:10px}
+.menu-btn span{display:block;height:3px;border-radius:3px;background:var(--navy);margin:4px 0;transition:.25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero balanced, title leads, badges never clipped */
+.hero{padding:56px 22px 132px}
+.hero-inner{gap:36px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2.5px solid rgba(30,30,46,.14);
+  color:var(--navy);font-family:'Baloo Bhaijaan 2';font-weight:800;padding:7px 20px;border-radius:999px;margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(30,30,46,.08)}
+.kicker-spark{width:9px;height:22px;background:var(--orange);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-18deg)}
+.hero h1{font-size:clamp(2.45rem,5.4vw,4.05rem);text-wrap:balance}
+.hero-sub{margin:20px 0 26px}
+.hero-sub b{color:var(--navy)}
+.btn-ghost{border-color:var(--navy);box-shadow:0 10px 24px rgba(30,30,46,.12)}
+.btn-orange{background:linear-gradient(135deg,#FF8A4D,var(--orange-dark))}
+.hero-badges{margin-top:26px}
+.badge{width:56px;height:56px;font-size:.98rem}
+.badge-purple{background:radial-gradient(circle at 32% 30%,#34344e,var(--navy))}
+.badge-text{color:var(--muted);font-weight:600}
+.blob-tl{width:290px;height:290px;top:-175px}
+.blob-ml{width:240px;height:240px;top:44%}
+.blob-tr{width:250px;height:250px;top:-155px}
+.hero-ring{width:min(470px,90%);background:conic-gradient(from 210deg,var(--navy) 0 30%,var(--lime) 30% 42%,var(--orange) 42% 74%,var(--purple) 74% 88%,var(--navy) 88% 100%);opacity:.9}
+.hero-img{width:min(372px,78%)}
+
+/* NFC chip single label + phone beside stand, readable */
+.nfc-chip{bottom:18px;inset-inline-start:0}
+.phone-pop{top:auto;bottom:-6px;inset-inline-end:-14px;width:224px;padding:16px 15px 14px;transform:translateY(18px) rotate(3deg) scale(.94)}
+.phone-pop.show{transform:translateY(0) rotate(1.5deg) scale(1)}
+.phone-brand{letter-spacing:.3em;font-size:.78rem;color:var(--orange-dark);font-weight:900;margin-bottom:2px}
+.phone-pop p{font-size:1.12rem;margin-bottom:10px}
+.phone-btn{font-size:.98rem;padding:10px}
+.pb-pay{background:var(--orange-dark)}
+.pb-menu{background:var(--navy)}
+.pb-social{background:#fff;color:var(--navy);border:2.5px solid var(--navy)}
+.pb-rate{background:var(--lime);color:var(--navy);border:0;box-shadow:none}
+.phone-pop small{font-size:.82rem;color:var(--muted)}
+
+/* marquee calmer */
+.marquee{transform:none;margin:-24px 0 0;padding:11px 0;box-shadow:none}
+.marquee-track{font-size:1.08rem;animation-duration:38s}
+
+/* before/after balanced */
+.section{padding:72px 0}
+.ba-grid{margin-top:44px;gap:20px}
+.ba-card{display:flex;flex-direction:column}
+.ba-after{background:linear-gradient(160deg,#fff,#FFF1DE);border-color:var(--orange)}
+.ba-after li::before{color:var(--orange-dark)}
+.ba-arrow{width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;
+  font-size:2rem;box-shadow:0 14px 30px rgba(242,92,20,.35)}
+.paper-qr{margin-top:auto;padding-top:20px;text-align:center;position:relative}
+.paper-qr-code{width:118px;height:118px;margin:0 auto;transform:rotate(-3deg);border:2px dashed #cfc6e6;border-radius:8px;opacity:.85}
+.paper-qr .tape{position:absolute;top:8px;left:50%;transform:translateX(-50%) rotate(-4deg);width:74px;height:20px;
+  background:rgba(215,255,90,.75);border-radius:3px;z-index:1}
+.paper-qr-text{display:block;margin-top:10px;color:var(--muted);font-weight:600;font-size:.95rem}
+.ba-after img{width:150px;margin-top:auto;padding-top:20px}
+
+/* steps tighter, photo attached caption */
+.steps{margin-top:78px}
+.step-num{width:72px;height:72px;margin-top:-64px;font-size:2rem}
+.num-purple{background:radial-gradient(circle at 32% 30%,#34344e,var(--navy))}
+.wide-photo{max-width:880px;margin:48px auto 0;background:var(--navy);border-radius:32px;overflow:hidden;box-shadow:var(--shadow)}
+.wide-photo img{border:0;border-radius:0;aspect-ratio:16/8.2;object-fit:cover;object-position:center 38%}
+.wide-photo figcaption{margin:0;padding:16px 22px;color:#fff;font-size:1.18rem}
+
+/* feature cards: cream cards, drawn icons, strong contrast */
+.cards{margin-top:42px}
+.card{background:#fff!important;color:var(--ink);min-height:228px;border:2.5px solid rgba(30,30,46,.1);
+  box-shadow:0 14px 34px rgba(30,30,46,.09)}
+.card::after{background:rgba(255,122,61,.1)}
+.card-icon{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin-bottom:16px}
+.card-icon svg{width:38px;height:38px}
+.card-purple .card-icon{background:var(--navy);color:var(--lime)}
+.card-orange .card-icon{background:var(--orange);color:#fff}
+.card-lime .card-icon{background:var(--lime);color:var(--navy)}
+.card-navy .card-icon{background:var(--purple);color:#fff}
+.card h3{color:var(--navy)}
+.card p{color:var(--muted);opacity:1}
+
+/* gallery: useful captions, no empty column on filter */
+.gallery-grid{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.g-item figcaption{font-size:1.02rem;line-height:1.55;padding:14px 18px;border-top:3px solid var(--cream2)}
+.filter{border-color:var(--navy)}
+.filter.active{background:var(--navy);box-shadow:0 12px 26px rgba(30,30,46,.3)}
+.gallery-note{font-weight:600}
+
+/* lightbox attached controls + arrows */
+.lb-figure{position:relative;max-width:min(920px,94vw);text-align:center}
+.lb-figure img{max-width:100%;max-height:76vh;margin:0 auto}
+.lb-figure figcaption{color:#fff;font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:1.22rem;margin-top:16px;
+  display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.lb-count{color:var(--lime);font-size:1rem}
+.lb-close{top:-18px;inset-inline-end:-18px;width:48px;height:48px;z-index:2}
+.lb-nav{position:absolute;top:44%;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--navy);
+  font-size:1.9rem;font-weight:900;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;line-height:1}
+.lb-prev{inset-inline-start:-24px}.lb-next{inset-inline-end:-24px}
+.lb-nav:hover{background:var(--lime)}
+
+/* pricing identity shapes with drawn QR, expressive size difference */
+.price-grid{margin-top:48px;align-items:stretch}
+.price-card{display:flex;flex-direction:column}
+.price-card .btn{margin-top:auto;justify-content:center}
+.price-ribbon{inset-inline-start:24px;transform:rotate(-2deg);background:var(--orange);color:#fff}
+.shape-stage{height:252px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:26px}
+.stand-shape{margin:0;color:var(--navy);overflow:hidden;padding:16px 12px 30px;
+  background:linear-gradient(168deg,#FFFDF7 0 58%,var(--navy) 58.5% 100%);
+  border:3px solid rgba(30,30,46,.16);box-shadow:0 18px 36px rgba(30,30,46,.16)}
+.stand-shape::before{content:"";position:absolute;top:-26px;inset-inline-end:-30px;width:92px;height:92px;border-radius:50%;background:var(--orange)}
+.stand-shape::after{bottom:-14px}
+.shape-brand{position:relative;z-index:1;font-size:1.35rem;font-weight:800;color:var(--navy);line-height:1.2}
+.shape-qr{width:64%;height:auto;margin:10px auto 8px;position:relative;z-index:1;border:3px solid var(--orange);border-radius:10px}
+.shape-nfc{display:flex;gap:3px;justify-content:center;align-items:center;position:relative;z-index:1}
+.shape-nfc i{width:5px;border-radius:4px;background:var(--lime)}
+.shape-nfc i:nth-child(1){height:11px}.shape-nfc i:nth-child(2){height:18px}.shape-nfc i:nth-child(3){height:25px}
+.shape-small{width:112px;height:168px}
+.shape-large{width:152px;height:228px}
+.shape-large .shape-brand{font-size:1.55rem}
+.price-card li::before{color:var(--orange-dark)}
+.terms span{display:inline-flex;align-items:center;gap:9px}
+.term-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--navy)}
+.term-icon svg{width:18px;height:18px}
+
+/* why + dark band shorter, navy identity */
+.why-photo figcaption{color:var(--navy)}
+.dark-band{background:radial-gradient(ellipse at 50% 0%,#34344e,var(--navy) 72%);padding:52px 22px 128px}
+.dark-logo{width:min(250px,62%);margin-bottom:10px}
+.dark-band h2{font-size:clamp(2.2rem,5.4vw,3.5rem)}
+.dark-latin,.footer-latin{unicode-bidi:isolate}
+.blob-dark1{width:240px;height:240px;top:-140px}
+.blob-dark2{width:260px;height:260px;top:-150px}
+
+/* links: identity buttons, no foreign gradients */
+.link-btn{background:#fff!important;color:var(--navy);border:2.5px solid rgba(30,30,46,.14);
+  box-shadow:0 10px 26px rgba(30,30,46,.09);position:relative;overflow:hidden}
+.link-btn::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:12px;background:var(--navy)}
+.link-btn span{padding-inline-start:14px}
+.link-btn b{color:var(--muted);opacity:1}
+.lb-whatsapp::before{background:#1EBE5D}
+.lb-instagram::before{background:var(--purple)}
+.lb-facebook::before{background:#1877F2}
+.lb-tiktok::before{background:var(--navy)}
+.lb-vodafone{background:var(--orange)!important;color:#fff;border-color:var(--orange)}
+.lb-vodafone::before{background:var(--navy)}
+.lb-vodafone b{color:#fff}
+.lb-instapay{background:var(--navy)!important;color:#fff;border-color:var(--navy)}
+.lb-instapay::before{background:var(--lime)}
+.lb-instapay b{color:var(--lime)}
+
+/* whatsapp float smaller */
+.wa-float{bottom:16px;inset-inline-start:16px;padding:11px 20px;font-size:1rem;gap:8px}
+.wa-float svg{width:24px;height:24px}
+
+/* gentler reveal; hero has none */
+.reveal{transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+
+@media (max-width:980px){
+  .header-inner{grid-template-columns:1fr auto auto}
+  .menu-btn{display:block;order:2}
+  .header-cta{order:3}
+  .nav{display:none;position:absolute;top:calc(100% + 8px);inset-inline:14px;background:#fff;border-radius:22px;
+    border:2.5px solid rgba(30,30,46,.12);box-shadow:var(--shadow);padding:14px;flex-direction:column;gap:4px;z-index:65}
+  .nav.open{display:flex}
+  .nav a{padding:12px 16px;border-radius:14px;border:0}
+  .nav a:hover{background:var(--cream)}
+  .hero{padding-top:40px}
+  .phone-pop{inset-inline-end:0}
+  .ba-arrow{margin:0 auto}
+  .shape-stage{height:240px}
+}
+@media (max-width:560px){
+  .header-cta{display:none}
+  .header-inner{grid-template-columns:1fr auto}
+  .brand img{height:42px}
+  .hero{padding-bottom:118px}
+  .hero-visual{margin-top:26px}
+  .phone-pop{width:212px;bottom:-18px;inset-inline-end:0}
+  .nfc-chip{bottom:-14px}
+  .lb-prev{inset-inline-start:6px}.lb-next{inset-inline-end:6px}
+  .lb-close{top:-14px;inset-inline-end:-6px}
+  .wa-float{padding:13px}
+  .wa-float svg{width:26px;height:26px}
+  .wide-photo img{aspect-ratio:4/3}
+}
+.gallery-grid{grid-template-columns:repeat(3,1fr)}
+.gallery-grid.filtered{grid-template-columns:repeat(auto-fit,minmax(255px,370px));justify-content:center}
+@media (max-width:980px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-grid.filtered{grid-template-columns:repeat(auto-fit,minmax(240px,370px))}}
+@media (max-width:560px){.gallery-grid,.gallery-grid.filtered{grid-template-columns:1fr}}
