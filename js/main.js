@@ -194,3 +194,42 @@
     img.style.transform = '';
   });
 })();
+
+/* ===== Poster motion: staggered reveals, card tilt, NFC spark burst ===== */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.steps,.cards,.gallery-grid,.price-grid,.ba-grid').forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (child, i) {
+      if (child.classList.contains('reveal')) child.style.transitionDelay = Math.min(i * 90, 450) + 'ms';
+    });
+  });
+
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card,.step,.price-card,.ba-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(900px) rotateY(' + (x * -6) + 'deg) rotateX(' + (y * 6) + 'deg) translateY(-6px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  var chip = document.getElementById('nfcChip');
+  if (chip && !reduced) {
+    chip.addEventListener('click', function () {
+      for (var i = 0; i < 10; i++) {
+        var s = document.createElement('span');
+        s.className = 'burst-spark';
+        s.style.setProperty('--dx', (Math.random() * 170 - 85) + 'px');
+        s.style.setProperty('--dy', (Math.random() * -130 - 25) + 'px');
+        s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+        s.style.background = ['#FF7A3D', '#D7FF5A', '#5B2BE6'][i % 3];
+        chip.appendChild(s);
+        (function (node) { setTimeout(function () { node.remove(); }, 850); })(s);
+      }
+    });
+  }
+})();
